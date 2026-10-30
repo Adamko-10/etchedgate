@@ -1,6 +1,6 @@
-package com.cotc.etchgate.mixin;
+package com.cotc.etchedgate.mixin;
 
-import com.cotc.etchgate.Gate;
+import com.cotc.etchedgate.Gate;
 import gg.moonflower.etched.common.network.play.SetUrlPacket;
 import gg.moonflower.etched.common.network.play.handler.EtchedServerPlayPacketHandler;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = EtchedServerPlayPacketHandler.class, remap = false)
 public class EtchedServerPlayPacketHandlerMixin {
     @Inject(method = "handleSetUrl", at = @At("HEAD"), cancellable = true, remap = false)
-    private static void etchgate$requireApproval(SetUrlPacket pkt, IPayloadContext ctx, CallbackInfo ci) {
+    private static void etchedgate$requireApproval(SetUrlPacket pkt, IPayloadContext ctx, CallbackInfo ci) {
         if (Gate.blocks(pkt.url(), ctx.player())) {
             ci.cancel();
         }

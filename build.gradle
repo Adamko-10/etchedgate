@@ -83,7 +83,7 @@ java.io.File findEtchedJar(org.gradle.api.Project p, String marker) {
 }
 
 def etchedJar = findEtchedJar(project, ETCHED_MARKER)
-logger.lifecycle("etchgate: compiling against ${etchedJar.absolutePath}")
+logger.lifecycle("etchedgate: compiling against ${etchedJar.absolutePath}")
 
 dependencies {
     compileOnly files(etchedJar)

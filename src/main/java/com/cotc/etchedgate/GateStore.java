@@ -1,4 +1,4 @@
-package com.cotc.etchgate;
+package com.cotc.etchedgate;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -14,11 +14,13 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.world.level.saveddata.SavedData;
 
 /**
- * Approved and denied links, blocked hosts and pending requests, saved with the world ({@code data/etchgate.dat}).
+ * Approved and denied links, blocked hosts and pending requests, saved with the world ({@code data/etchedgate.dat}).
  * Lookups read immutable copies that are swapped after every change.
  */
 public class GateStore extends SavedData {
-    public static final String FILE_ID = "etchgate";
+    public static final String FILE_ID = "etchedgate";
+    /** The file name used before the mod was renamed from Etch Gate (read once, then copied to {@link #FILE_ID}). */
+    public static final String OLD_FILE_ID = "etchgate";
     public static final SavedData.Factory<GateStore> FACTORY = new SavedData.Factory<>(GateStore::new, GateStore::load, null);
 
     private final Map<String, Decision> approved = new LinkedHashMap<>();

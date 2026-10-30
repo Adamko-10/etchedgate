@@ -47,6 +47,6 @@ for p in (pts[0], pts[2]):
     r = 8 * S
     d.ellipse([p[0] - r, p[1] - r, p[0] + r, p[1] + r], fill=(255, 255, 255, 255))
 out = img.resize((400, 400), Image.LANCZOS)
-out.save("etchgate-logo-400.png")
-out.resize((128, 128), Image.LANCZOS).save("etchgate_logo.png")
+out.save("etchedgate-logo-400.png")
+out.resize((128, 128), Image.LANCZOS).save("etchedgate_logo.png")
 print("ok")

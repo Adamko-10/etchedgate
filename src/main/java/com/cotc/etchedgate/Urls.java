@@ -1,4 +1,4 @@
-package com.cotc.etchgate;
+package com.cotc.etchedgate;
 
 import java.net.URI;
 import java.net.URISyntaxException;

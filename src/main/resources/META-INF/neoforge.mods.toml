@@ -7,11 +7,11 @@ modId = "${mod_id}"
 version = "${mod_version}"
 displayName = "${mod_name}"
 authors = "${mod_authors}"
-logoFile = "etchgate_logo.png"
+logoFile = "etchedgate_logo.png"
 description = '''${mod_description}'''
 
 [[mixins]]
-config = "etchgate.mixins.json"
+config = "etchedgate.mixins.json"
 
 [[dependencies.${mod_id}]]
 modId = "neoforge"

@@ -1,6 +1,6 @@
-package com.cotc.etchgate.mixin;
+package com.cotc.etchedgate.mixin;
 
-import com.cotc.etchgate.Playback;
+import com.cotc.etchedgate.Playback;
 import gg.moonflower.etched.api.record.PlayableRecord;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
@@ -14,14 +14,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = PlayableRecord.class, remap = false)
 public class PlayableRecordMixin {
     @Inject(method = "isPlayableRecord", at = @At("HEAD"), cancellable = true, remap = false)
-    private static void etchgate$hideDeniedRecord(ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
+    private static void etchedgate$hideDeniedRecord(ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
         if (Playback.isDenied(stack)) {
             cir.setReturnValue(false);
         }
     }
 
     @Inject(method = "playEntityRecord", at = @At("HEAD"), cancellable = true, remap = false)
-    private static void etchgate$blockDeniedRecord(Entity entity, ItemStack record, boolean restart, CallbackInfo ci) {
+    private static void etchedgate$blockDeniedRecord(Entity entity, ItemStack record, boolean restart, CallbackInfo ci) {
         if (Playback.isDenied(record)) {
             ci.cancel();
         }

@@ -1,4 +1,4 @@
-package com.cotc.etchgate;
+package com.cotc.etchedgate;
 
 import gg.moonflower.etched.api.record.TrackData;
 import gg.moonflower.etched.common.component.AlbumCoverComponent;
@@ -16,7 +16,7 @@ public final class Playback {
     }
 
     public static boolean isDenied(ItemStack stack) {
-        GateStore store = EtchGate.store();
+        GateStore store = EtchedGate.store();
         return store != null && isDenied(store, stack, 0);
     }
 

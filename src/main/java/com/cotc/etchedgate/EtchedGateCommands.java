@@ -1,4 +1,4 @@
-package com.cotc.etchgate;
+package com.cotc.etchedgate;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -16,9 +16,9 @@ import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
-/** {@code /etchgate ...}, all for staff: ops (permission level 2), the console, and a singleplayer/LAN world's owner. */
-public final class EtchGateCommands {
-    private EtchGateCommands() {
+/** {@code /etchedgate ...}, all for staff: ops (permission level 2), the console, and a singleplayer/LAN world's owner. */
+public final class EtchedGateCommands {
+    private EtchedGateCommands() {
     }
 
     public static void register(RegisterCommandsEvent event) {
@@ -26,13 +26,13 @@ public final class EtchGateCommands {
     }
 
     private static boolean isStaff(CommandSourceStack src) {
-        return src.hasPermission(EtchGate.STAFF_PERMISSION_LEVEL) || src.getPlayer() != null && EtchGate.isStaff(src.getPlayer());
+        return src.hasPermission(EtchedGate.STAFF_PERMISSION_LEVEL) || src.getPlayer() != null && EtchedGate.isStaff(src.getPlayer());
     }
 
     private static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
-        dispatcher.register(Commands.literal("etchgate")
-                .requires(EtchGateCommands::isStaff)
-                .then(Commands.literal("list").executes(EtchGateCommands::list))
+        dispatcher.register(Commands.literal("etchedgate")
+                .requires(EtchedGateCommands::isStaff)
+                .then(Commands.literal("list").executes(EtchedGateCommands::list))
                 .then(Commands.literal("approved").executes(ctx -> showDecisions(ctx, true)))
                 .then(Commands.literal("denied").executes(ctx -> showDecisions(ctx, false)))
                 .then(Commands.literal("approve").then(Commands.argument("id", IntegerArgumentType.integer(1))
@@ -47,15 +47,15 @@ public final class EtchGateCommands {
                         .executes(ctx -> decideHost(ctx, false))))
                 .then(Commands.literal("unblockhost").then(Commands.argument("host", StringArgumentType.greedyString())
                         .executes(ctx -> decideHost(ctx, true))))
-                .then(Commands.literal("hosts").executes(EtchGateCommands::listHosts))
+                .then(Commands.literal("hosts").executes(EtchedGateCommands::listHosts))
                 .then(Commands.literal("forget").then(Commands.argument("url", StringArgumentType.greedyString())
-                        .executes(EtchGateCommands::forget))));
+                        .executes(EtchedGateCommands::forget))));
     }
 
     private static GateStore store(CommandContext<CommandSourceStack> ctx) {
-        GateStore store = EtchGate.store();
+        GateStore store = EtchedGate.store();
         if (store == null) {
-            ctx.getSource().sendFailure(Component.literal("EtchGate is not loaded yet."));
+            ctx.getSource().sendFailure(Component.literal("EtchedGate is not loaded yet."));
         }
         return store;
     }
@@ -67,10 +67,10 @@ public final class EtchGateCommands {
         }
         List<GateStore.Request> pending = store.pendingRequests();
         if (pending.isEmpty()) {
-            ctx.getSource().sendSuccess(() -> EtchGate.prefix().append(Component.literal("Nothing waiting for review.").withStyle(ChatFormatting.GRAY)), false);
+            ctx.getSource().sendSuccess(() -> EtchedGate.prefix().append(Component.literal("Nothing waiting for review.").withStyle(ChatFormatting.GRAY)), false);
             return 1;
         }
-        ctx.getSource().sendSuccess(() -> EtchGate.prefix().append(Component.literal(pending.size() + " waiting for review:").withStyle(ChatFormatting.GRAY)), false);
+        ctx.getSource().sendSuccess(() -> EtchedGate.prefix().append(Component.literal(pending.size() + " waiting for review:").withStyle(ChatFormatting.GRAY)), false);
         for (GateStore.Request r : pending) {
             Component row = Component.literal(" #" + r.id() + " ").withStyle(ChatFormatting.DARK_GRAY)
                     .append(Component.literal(r.playerName() + " ").withStyle(ChatFormatting.WHITE))
@@ -78,9 +78,9 @@ public final class EtchGateCommands {
                             .withColor(ChatFormatting.YELLOW)
                             .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal(Urls.forDisplay(r.url()))))))
                     .append(Component.literal(" "))
-                    .append(action("[Approve]", ChatFormatting.GREEN, "/etchgate approve " + r.id()))
+                    .append(action("[Approve]", ChatFormatting.GREEN, "/etchedgate approve " + r.id()))
                     .append(Component.literal(" "))
-                    .append(action("[Deny]", ChatFormatting.RED, "/etchgate deny " + r.id()));
+                    .append(action("[Deny]", ChatFormatting.RED, "/etchedgate deny " + r.id()));
             ctx.getSource().sendSuccess(() -> row, false);
         }
         return pending.size();
@@ -99,10 +99,10 @@ public final class EtchGateCommands {
         List<GateStore.Decision> decisions = approvedList ? store.approvedList() : store.deniedList();
         String label = approvedList ? "approved" : "denied";
         if (decisions.isEmpty()) {
-            ctx.getSource().sendSuccess(() -> EtchGate.prefix().append(Component.literal("No " + label + " links yet.").withStyle(ChatFormatting.GRAY)), false);
+            ctx.getSource().sendSuccess(() -> EtchedGate.prefix().append(Component.literal("No " + label + " links yet.").withStyle(ChatFormatting.GRAY)), false);
             return 1;
         }
-        ctx.getSource().sendSuccess(() -> EtchGate.prefix().append(Component.literal(decisions.size() + " " + label + ":").withStyle(ChatFormatting.GRAY)), false);
+        ctx.getSource().sendSuccess(() -> EtchedGate.prefix().append(Component.literal(decisions.size() + " " + label + ":").withStyle(ChatFormatting.GRAY)), false);
         for (GateStore.Decision d : decisions) {
             Component row = Component.literal("  " + Urls.forDisplay(d.url())).withStyle(style -> style
                     .withColor(approvedList ? ChatFormatting.GREEN : ChatFormatting.RED)
@@ -120,7 +120,7 @@ public final class EtchGateCommands {
         int id = IntegerArgumentType.getInteger(ctx, "id");
         GateStore.Request request = store.request(id);
         if (request == null) {
-            ctx.getSource().sendFailure(Component.literal("No request #" + id + " is waiting. It may already have been decided - /etchgate list"));
+            ctx.getSource().sendFailure(Component.literal("No request #" + id + " is waiting. It may already have been decided - /etchedgate list"));
             return 0;
         }
         apply(ctx, store, request.url(), approve);
@@ -170,7 +170,7 @@ public final class EtchGateCommands {
         } else {
             store.denyHost(host);
         }
-        ctx.getSource().sendSuccess(() -> EtchGate.prefix()
+        ctx.getSource().sendSuccess(() -> EtchedGate.prefix()
                 .append(Component.literal(allow ? "Unblocked host " : "Blocked host ").withStyle(allow ? ChatFormatting.GREEN : ChatFormatting.RED))
                 .append(Component.literal(host).withStyle(ChatFormatting.WHITE)), true);
         return 1;
@@ -183,10 +183,10 @@ public final class EtchGateCommands {
         }
         List<String> hosts = store.deniedHosts();
         if (hosts.isEmpty()) {
-            ctx.getSource().sendSuccess(() -> EtchGate.prefix().append(Component.literal("No blocked hosts.").withStyle(ChatFormatting.GRAY)), false);
+            ctx.getSource().sendSuccess(() -> EtchedGate.prefix().append(Component.literal("No blocked hosts.").withStyle(ChatFormatting.GRAY)), false);
             return 1;
         }
-        ctx.getSource().sendSuccess(() -> EtchGate.prefix().append(Component.literal(hosts.size() + " blocked hosts:").withStyle(ChatFormatting.GRAY)), false);
+        ctx.getSource().sendSuccess(() -> EtchedGate.prefix().append(Component.literal(hosts.size() + " blocked hosts:").withStyle(ChatFormatting.GRAY)), false);
         for (String h : hosts) {
             ctx.getSource().sendSuccess(() -> Component.literal("  " + h).withStyle(ChatFormatting.RED), false);
         }
@@ -200,19 +200,19 @@ public final class EtchGateCommands {
         } else {
             store.deny(url, by, System.currentTimeMillis());
         }
-        ctx.getSource().sendSuccess(() -> EtchGate.prefix()
+        ctx.getSource().sendSuccess(() -> EtchedGate.prefix()
                 .append(Component.literal(approve ? "Approved " : "Denied ").withStyle(approve ? ChatFormatting.GREEN : ChatFormatting.RED))
                 .append(Component.literal(Urls.forDisplay(url)).withStyle(ChatFormatting.GRAY)), true);
     }
 
     private static void notifyRequester(GateStore.Request request, boolean approve) {
-        if (EtchGate.server() == null) {
+        if (EtchedGate.server() == null) {
             return;
         }
-        ServerPlayer player = EtchGate.server().getPlayerList().getPlayer(request.playerId());
+        ServerPlayer player = EtchedGate.server().getPlayerList().getPlayer(request.playerId());
         if (player != null) {
             // 1.0.1: worded for the Radio too, not only the Etching Table
-            EtchGate.tellPlayer(player, approve
+            EtchedGate.tellPlayer(player, approve
                     ? Component.literal("Your music link was approved. Enter it again to use it.").withStyle(ChatFormatting.GREEN)
                     : Component.literal("Your music link was not approved.").withStyle(ChatFormatting.RED));
         }
@@ -232,7 +232,7 @@ public final class EtchGateCommands {
             ctx.getSource().sendFailure(Component.literal("That link is not on either list."));
             return 0;
         }
-        ctx.getSource().sendSuccess(() -> EtchGate.prefix()
+        ctx.getSource().sendSuccess(() -> EtchedGate.prefix()
                 .append(Component.literal("Cleared ").withStyle(ChatFormatting.GRAY))
                 .append(Component.literal(Urls.forDisplay(url)).withStyle(ChatFormatting.WHITE)), true);
         return 1;

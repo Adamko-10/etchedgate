@@ -1,4 +1,4 @@
-# Etch Gate
+# Etched Gate
 
 Staff approval for player-supplied audio links on a public server.
 
@@ -22,18 +22,18 @@ All are for staff (see above) and the server console.
 
 | Command | What it does |
 |---|---|
-| `/etchgate list` | Pending requests, each with Approve/Deny buttons |
-| `/etchgate approve <id>` | Approve a pending request |
-| `/etchgate deny <id>` | Deny a pending request |
-| `/etchgate allow <url>` | Approve a link directly, without a request |
-| `/etchgate block <url>` | Deny a link directly |
-| `/etchgate forget <url>` | Remove a link from both lists — the next player to try it raises a fresh request |
-| `/etchgate approved` / `denied` | Show the lists |
-| `/etchgate blockhost <host>` | Block an entire host, e.g. `example.com` |
-| `/etchgate unblockhost <host>` | Undo that |
-| `/etchgate hosts` | Show blocked hosts |
+| `/etchedgate list` | Pending requests, each with Approve/Deny buttons |
+| `/etchedgate approve <id>` | Approve a pending request |
+| `/etchedgate deny <id>` | Deny a pending request |
+| `/etchedgate allow <url>` | Approve a link directly, without a request |
+| `/etchedgate block <url>` | Deny a link directly |
+| `/etchedgate forget <url>` | Remove a link from both lists — the next player to try it raises a fresh request |
+| `/etchedgate approved` / `denied` | Show the lists |
+| `/etchedgate blockhost <host>` | Block an entire host, e.g. `example.com` |
+| `/etchedgate unblockhost <host>` | Undo that |
+| `/etchedgate hosts` | Show blocked hosts |
 
-The lists are saved with the world (`data/etchgate.dat`), so they survive restarts.
+The lists are saved with the world (`data/etchedgate.dat`), so they survive restarts. (The mod was called Etch Gate before 1.1.0; a world that has its old `data/etchgate.dat` is carried over on the first start.)
 
 ## Two decisions worth knowing about
 
@@ -90,7 +90,7 @@ Java 21. Etched isn't on a public Maven repository, so it's compiled against as 
 The build also looks in `.minecraft/mods` and `Downloads`, and only accepts a jar that really contains the class
 this mod hooks. Or point it at one: `gradlew build -Petched_jar=/path/to/etched-5.1.0.jar`.
 
-Output lands in `build/libs/etchgate-1.0.1.jar`. Install it alongside Etched: it's required, and the mod
+Output lands in `build/libs/etchedgate-1.0.1.jar`. Install it alongside Etched: it's required, and the mod
 won't load without it.
 
 ## License

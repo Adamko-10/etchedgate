@@ -1,4 +1,4 @@
-package com.cotc.etchgate;
+package com.cotc.etchedgate;
 
 import gg.moonflower.etched.api.record.TrackData;
 import gg.moonflower.etched.common.menu.UrlMenu;
@@ -32,14 +32,14 @@ public final class Gate {
         if (rawUrl == null || rawUrl.isBlank()) {
             return false; // clearing the field
         }
-        if (EtchGate.isStaff(serverPlayer)) {
+        if (EtchedGate.isStaff(serverPlayer)) {
             return false;
         }
         if (!Urls.isSane(rawUrl) || !TrackData.isValidURL(rawUrl)) {
             reply(serverPlayer, Component.literal("That is not a usable audio link.").withStyle(ChatFormatting.RED));
             return true;
         }
-        GateStore store = EtchGate.store();
+        GateStore store = EtchedGate.store();
         if (store == null) {
             reply(serverPlayer, Component.literal("Music links are unavailable right now. Try again in a moment.").withStyle(ChatFormatting.RED));
             return true;
@@ -62,15 +62,15 @@ public final class Gate {
     }
 
     private static void submit(GateStore store, String key, ServerPlayer player) {
-        if (store.pendingCountFor(player.getUUID()) >= EtchGate.MAX_PENDING_PER_PLAYER) {
-            reply(player, Component.literal("You already have " + EtchGate.MAX_PENDING_PER_PLAYER
+        if (store.pendingCountFor(player.getUUID()) >= EtchedGate.MAX_PENDING_PER_PLAYER) {
+            reply(player, Component.literal("You already have " + EtchedGate.MAX_PENDING_PER_PLAYER
                     + " links waiting for review. Wait for those before sending more.").withStyle(ChatFormatting.RED));
             return;
         }
         GateStore.Request request = store.submit(key, player.getGameProfile().getName(), player.getUUID(), System.currentTimeMillis());
-        EtchGate.tellPlayer(player, Component.literal("Sent to staff for approval. You'll be able to use this link once it's cleared.")
+        EtchedGate.tellPlayer(player, Component.literal("Sent to staff for approval. You'll be able to use this link once it's cleared.")
                 .withStyle(ChatFormatting.YELLOW));
-        EtchGate.notifyStaff(request);
+        EtchedGate.notifyStaff(request);
     }
 
     private static void reply(ServerPlayer player, Component message) {
@@ -78,7 +78,7 @@ public final class Gate {
         Long previous = lastReply.get(player.getUUID());
         if (previous == null || now - previous >= REPLY_COOLDOWN_MS) {
             lastReply.put(player.getUUID(), now);
-            EtchGate.tellPlayer(player, message);
+            EtchedGate.tellPlayer(player, message);
         }
     }
 
