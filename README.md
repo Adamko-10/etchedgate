@@ -1,5 +1,7 @@
 # Etched Gate
 
+💬 Join my Discord server for leaks and news about my mods: https://discord.gg/9QCUsCKyFf
+
 Staff approval for player-supplied audio links on a public server.
 
 Etched lets any player type a URL and have it played to everyone around them — on a disc
